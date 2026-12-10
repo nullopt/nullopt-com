@@ -1,0 +1,14 @@
+baseURL = "https://nullopt.com/"
+title = "nullopt"
+languageCode = "en"
+
+[params]
+githubAPI = "https://api.github.com"
+owner = "nullopt"
+
+[caches.getresource]
+maxAge = "10m"
+
+[module.hugoVersion]
+min = "0.166.0"
+extended = true
