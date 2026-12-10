@@ -2,9 +2,16 @@
 <html lang="{{ site.Language.Lang }}">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ site.Title }}</title>
+<link rel="preload" href="{{ "fonts/inter-latin-wght.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/main.css" | resources.Minify | resources.Fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
 </head>
 <body>
+<header class="top"><a class="logo" href="{{ "/" | relURL }}" aria-label="nullopt home">ø</a><a class="name" href="{{ "/" | relURL }}">nullopt</a><nav class="nav"><a href="{{ "projects/" | relURL }}">Projects</a><a href="{{ "notes/" | relURL }}">Notes</a><a href="{{ "about/" | relURL }}">About</a><a href="https://github.com/nullopt">GitHub ↗</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav></header>
 {{ block "main" . }}{{ end }}
+<footer class="foot"><span>nullopt</span><a href="https://github.com/nullopt">GitHub</a><a href="{{ "index.xml" | relURL }}">RSS</a><span>Built with Hugo</span></footer>
 </body>
 </html>
