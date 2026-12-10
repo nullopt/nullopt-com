@@ -12,3 +12,11 @@ maxAge = "10m"
 [module.hugoVersion]
 min = "0.166.0"
 extended = true
+
+# Remote fetches: only the GitHub API (and the local fixture server used by tests).
+[security.http]
+urls = ['^https://api\.github\.com/', '^http://127\.0\.0\.1:[0-9]+/']
+
+# Default policy blocks text/html; the README endpoint returns it (used only as data).
+[security]
+allowContent = ['! ^text/org$']

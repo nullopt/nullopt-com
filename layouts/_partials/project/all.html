@@ -1,0 +1,15 @@
+{{- /* Sorted slice of project dicts: runescape first, then tools; order asc (unset last), updated desc. */ -}}
+{{- $keyed := slice -}}
+{{- range hugo.Data.projects -}}
+  {{- $p := partialCached "project/data.html" . .repo -}}
+  {{- $g := cond (eq $p.group "runescape") 0 1 -}}
+  {{- $o := cond (isset . "order") 0 1 -}}
+  {{- $n := int (.order | default 0) -}}
+  {{- $key := printf "%d%d%06d%012d" $g $o $n (sub 999999999999 $p.updated.Unix) -}}
+  {{- $keyed = $keyed | append (dict "key" $key "p" $p) -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range sort $keyed "key" -}}
+  {{- $out = $out | append .p -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,15 @@
+{
+  "name": "tooly",
+  "full_name": "nullopt/tooly",
+  "html_url": "https://github.com/nullopt/tooly",
+  "description": "A tiny tool",
+  "language": "Rust",
+  "license": {
+    "spdx_id": "MIT"
+  },
+  "pushed_at": "2026-11-21T00:00:00Z",
+  "homepage": "https://tooly.example",
+  "topics": [],
+  "fork": false,
+  "private": false
+}

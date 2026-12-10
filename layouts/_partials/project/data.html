@@ -1,0 +1,43 @@
+{{- /* partialCached "project/data.html" entry entry.repo -> normalized project dict */ -}}
+{{- $e := . -}}
+{{- $repo := $e.repo -}}
+{{- $group := $e.group | default "" -}}
+{{- if not (in (slice "runescape" "tools") $group) -}}
+  {{- errorf "project %s: group must be runescape or tools, got %q" $repo $group -}}
+{{- end -}}
+{{- $audience := $e.audience | default "" -}}
+{{- if and (eq $group "runescape") (not (in (slice "players" "developers") $audience)) -}}
+  {{- errorf "project %s: runescape projects need audience players or developers, got %q" $repo $audience -}}
+{{- end -}}
+{{- $gh := partialCached "github/repo.html" $repo $repo -}}
+{{- $meta := $gh.meta -}}
+{{- $modio := $e.modio | default "" -}}
+{{- $updated := time.AsTime $meta.pushed_at -}}
+{{- $version := "" -}}
+{{- with index $gh.releases 0 -}}
+  {{- $version = strings.TrimPrefix "v" .tag -}}
+  {{- if gt .date $updated }}{{ $updated = .date }}{{ end -}}
+{{- end -}}
+{{- $license := "" -}}
+{{- with $meta.license }}{{ $license = .spdx_id | default "" }}{{ end -}}
+{{- return (dict
+  "slug" (lower $repo)
+  "name" ($e.name | default $repo)
+  "repo" $repo
+  "group" $group
+  "audience" $audience
+  "summary" ($e.summary | default $meta.description | default "")
+  "modio" $modio
+  "install" ($e.install | default "")
+  "quickstart" ($e.quickstart | default "")
+  "status" ($e.status | default "Not released yet")
+  "screenshot" ($e.screenshot | default "")
+  "released" (ne $modio "")
+  "version" $version
+  "language" ($meta.language | default "")
+  "license" $license
+  "updated" $updated
+  "repoURL" $meta.html_url
+  "homepage" ($meta.homepage | default "")
+  "readme" $gh.readme
+  "releases" $gh.releases) -}}

@@ -1,0 +1,29 @@
+{{- /* partialCached "github/repo.html" repo repo -> dict meta readme releases */ -}}
+{{- $repo := . -}}
+{{- $base := printf "%s/repos/%s/%s" site.Params.githubAPI site.Params.owner $repo -}}
+{{- $json := "application/vnd.github+json" -}}
+{{- $metaRes := partial "github/fetch.html" (dict "url" $base "accept" $json "repo" $repo "required" true) -}}
+{{- $meta := $metaRes | transform.Unmarshal -}}
+{{- if $meta.fork }}{{ errorf "github: %s: is a fork, forks are not featured" $repo }}{{ end -}}
+{{- if $meta.private }}{{ errorf "github: %s: is private" $repo }}{{ end -}}
+
+{{- $readme := "" -}}
+{{- with partial "github/fetch.html" (dict "url" (printf "%s/readme" $base) "accept" "application/vnd.github.html+json" "repo" $repo "required" false) -}}
+  {{- $readme = .Content | string -}}
+{{- end -}}
+
+{{- $releases := slice -}}
+{{- with partial "github/fetch.html" (dict "url" (printf "%s/releases?per_page=30" $base) "accept" $json "repo" $repo "required" false) -}}
+  {{- range .Content | transform.Unmarshal -}}
+    {{- if not (or .draft .prerelease) -}}
+      {{- $releases = $releases | append (dict
+        "tag" .tag_name
+        "name" (.name | default .tag_name)
+        "date" (time.AsTime .published_at)
+        "body" ((.body | default "") | markdownify)
+        "url" .html_url) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $releases = sort $releases "date" "desc" -}}
+{{- end -}}
+{{- return (dict "meta" $meta "readme" $readme "releases" $releases) -}}

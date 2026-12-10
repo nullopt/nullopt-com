@@ -1,0 +1,20 @@
+- repo: Plug-Live
+  group: runescape
+  audience: players
+  modio: https://mod.io/g/runescape/m/plug-live
+  screenshot: screenshots/plug-live.png
+  summary: "A live plugin for testing"
+  quickstart:
+    - "Install the plugin"
+    - "Enable it in settings"
+- repo: Plug-Wip
+  group: runescape
+  audience: developers
+  status: "Design stage"
+  summary: "A plugin in progress"
+- repo: tooly
+  group: tools
+  install: "cargo install tooly"
+  quickstart: |
+    tooly init
+    tooly run

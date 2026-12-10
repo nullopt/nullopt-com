@@ -1,0 +1,16 @@
+{{- /* dict "url" "accept" "repo" "required" -> resource or nil. Fails the build on transport/non-2xx errors. */ -}}
+{{- $headers := dict "Accept" .accept -}}
+{{- with getenv "HUGO_GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+{{- $s := newScratch -}}
+{{- with try (resources.GetRemote .url (dict "headers" $headers)) -}}
+  {{- with .Err -}}
+    {{- errorf "github: %s: request failed: %s" $.repo . -}}
+  {{- else -}}
+    {{- $s.Set "res" .Value -}}
+  {{- end -}}
+{{- end -}}
+{{- $res := $s.Get "res" -}}
+{{- if and (not $res) .required -}}
+  {{- errorf "github: %s: repo not found or private" .repo -}}
+{{- end -}}
+{{- return $res -}}

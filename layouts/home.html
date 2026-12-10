@@ -1,1 +1,7 @@
-{{ define "main" }}{{ end }}
+{{ define "main" }}
+<ul>
+{{- range partial "project/all.html" . }}
+  <li>{{ .name }}</li>
+{{- end }}
+</ul>
+{{ end }}
