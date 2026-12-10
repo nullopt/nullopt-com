@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ site.Title }}</title>
 <link rel="preload" href="{{ "fonts/inter-latin-wght.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{ with resources.Get "css/main.css" | resources.Minify | resources.Fingerprint "sha256" -}}
+{{ with resources.Get "css/main.css" -}}
+{{ with . | resources.Minify | resources.Fingerprint "sha256" -}}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+{{- else }}{{ errorf "assets/css/main.css is missing" }}
 {{- end }}
 </head>
 <body>
