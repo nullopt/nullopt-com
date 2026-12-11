@@ -64,7 +64,8 @@ class ProjectPageTests(unittest.TestCase):
         wip = read(self.r.public, "projects/plug-wip")
         self.assertNotIn(">Quick start<", wip)
         self.assertNotIn('id="readme"', wip)
-        self.assertIn("No updates yet", wip)
+        self.assertIn("Plug-Wip <span class=\"ver\">0.2.0</span>", wip)
+        self.assertIn("No updates yet", read(build("norel").public, "projects/bare"))
         self.assertIn("Design stage", facts(wip))
 
     def test_screenshot_and_slot(self):

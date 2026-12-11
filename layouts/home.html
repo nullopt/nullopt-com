@@ -4,7 +4,7 @@
 {{- $entries := partial "feed/entries.html" (dict "project" "") }}
 <div class="body"><main class="main">
 {{- if $entries }}
-<div class="lbl">Latest<div class="tabs" hidden>
+<div class="lbl">Latest<div class="tabs" role="group" aria-label="Filter updates" hidden>
 <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="release" aria-pressed="false">Releases</button><button type="button" data-f="note" aria-pressed="false">Notes</button></div></div>
 {{- range $entries }}{{ partial "ui/feed-item.html" . }}{{ end }}
 {{- else }}

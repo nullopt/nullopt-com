@@ -27,9 +27,9 @@ class HomeTests(unittest.TestCase):
         order = [self.html.index('href="%s"' % s) for s in [
             "/notes/tooly-story/", "/projects/plug-live/releases/v1.0.0/",
             "/projects/tooly/releases/release-1.2/", "/notes/general/",
-            "/projects/tooly/releases/v0.9.0/"]]
+            "/projects/tooly/releases/v0.9.0/", "/projects/plug-wip/releases/v0.2.0/"]]
         self.assertEqual(order, sorted(order))
-        self.assertEqual(self.html.count('data-entry="release"'), 3)
+        self.assertEqual(self.html.count('data-entry="release"'), 4)
 
     def test_tabs_hidden_by_default(self):
         self.assertRegex(self.html, r'class="tabs"[^>]*\bhidden\b')
@@ -55,13 +55,20 @@ class HomeTests(unittest.TestCase):
         self.assertIn("cargo install tooly", self.html)
 
     def test_no_install_well_for_developer_project(self):
-        self.assertNotIn("requiredDependencies", self.html.split('class="body"')[1])
+        i = self.html.index('href="/projects/plug-wip/releases/v0.2.0/"')
+        start = self.html.rindex("<article", 0, i)
+        item = self.html[start:self.html.index("</article>", i)]
+        self.assertNotIn('class="inst"', item)
+        self.assertNotIn("requiredDependencies", item)
+
+    def test_tabs_group_labelled(self):
+        self.assertIn('role="group" aria-label="Filter updates"', self.html)
 
     def test_rss(self):
         xml = read(self.r.public, "index.xml")
         self.assertIn("/projects/plug-live/releases/v1.0.0/", xml)
         self.assertIn("/notes/general/", xml)
-        self.assertEqual(xml.count("<item>"), 5)
+        self.assertEqual(xml.count("<item>"), 6)
         self.assertIn("<title>tooly release/1.2</title>", xml)
 
     def test_pages_exist(self):

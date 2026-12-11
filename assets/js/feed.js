@@ -15,10 +15,11 @@
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
     const code = btn.parentElement.querySelector('code');
-    const label = btn.textContent;
+    btn.dataset.label = btn.dataset.label || btn.textContent;
     let msg = 'Copied';
     try { await navigator.clipboard.writeText(code.textContent); } catch (_) { msg = 'Select and copy'; }
     btn.textContent = msg;
-    setTimeout(() => { btn.textContent = label; }, 1200);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 1200);
   });
 })();

@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 :root{color-scheme:dark;--bg:#141519;--raise:#1b1c22;--raise2:#23242b;--well:#0f1013;--line:rgba(231,231,234,.08);--line2:rgba(231,231,234,.14);
   --ink:#e7e7ea;--ink2:#a9aab3;--ink3:#80818b;--acc:#2dd4bf;--on-acc:#062420;--hf:'Inter',system-ui,sans-serif;--bf:'Inter',system-ui,sans-serif;
-  --row:16px;--ease:cubic-bezier(.2,.8,.2,1)}
+  --row:16px;--edge:max(32px,calc(50% - 588px));--ease:cubic-bezier(.2,.8,.2,1)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--bf);font-feature-settings:'tnum' 1;overflow-x:clip}
 a{color:inherit;text-decoration:none;transition:color .15s var(--ease)}
 a:hover{color:var(--ink)}
@@ -13,15 +13,15 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .slot{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ink3);flex:none}
 .slot.live{background:var(--acc);border-color:var(--acc)}
 /* header */
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px var(--edge);border-bottom:1px solid var(--line)}
 .logo{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line2);background:var(--raise);display:inline-grid;place-items:center;font:500 13px 'JetBrains Mono',monospace;color:var(--ink)}
 .name{font:600 17px var(--hf);cursor:pointer}
 .nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
-.intro{padding:40px 32px 8px}
+.intro{padding:40px var(--edge) 8px}
 .intro h1{font:500 32px/1.15 var(--hf);letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance;max-width:24ch}
 .intro p{margin:0;color:var(--ink2)}
 /* RuneScape 3 panel */
-.rs{margin:32px 32px 0;border:1px solid var(--line);border-radius:16px;background:var(--raise);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rs{margin:32px var(--edge) 0;border:1px solid var(--line);border-radius:16px;background:var(--raise);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .rs-solo{grid-template-columns:minmax(0,1fr)}
 .rs-img{position:relative;min-height:320px;background:var(--well)}
 .rs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;display:block}
@@ -41,7 +41,7 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .rs-row p{grid-column:2;margin:0;font-size:13px;color:var(--ink2)}
 .rs-row:hover b,.feat:hover h3{color:var(--ink)}
 /* body */
-.body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"shelf main";gap:40px;padding:32px 32px 48px}
+.body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"shelf main";gap:40px;padding:32px var(--edge) 48px}
 .main{grid-area:main}.shelf{grid-area:shelf;align-self:start;position:sticky;top:16px}
 .lbl{font-size:13px;color:var(--ink3);margin:0 0 8px;display:flex;align-items:center;gap:12px;min-height:32px}
 .tabs{display:flex;gap:4px;margin-left:auto}
@@ -55,6 +55,7 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .ttl{font:500 17px/1.3 var(--hf);margin:4px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
 .ver{font:400 13px 'JetBrains Mono',monospace;color:var(--ink3)}
 .txt{color:var(--ink2);margin:0}
+.item .txt{max-width:70ch;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .inst{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--well);border:1px solid var(--line);border-radius:8px;padding:4px 4px 4px 12px;min-height:40px;color:var(--ink)}
 .inst code{flex:1;overflow-x:auto;white-space:nowrap}
 .inst code::before{content:'$ ';color:var(--ink3)}
@@ -70,7 +71,7 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .proj p{margin:0;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proj:hover b{color:var(--ink)}
 .proj.on b{color:color-mix(in oklab,var(--acc) 70%,var(--ink))}
-.foot{border-top:1px solid var(--line);padding:20px 32px;font-size:13px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
+.foot{border-top:1px solid var(--line);padding:20px var(--edge);font-size:13px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
 /* project page */
 .crumb{font-size:13px;color:var(--ink3);margin-bottom:8px}.crumb a{cursor:pointer}
 .ph{font:500 32px/1.15 var(--hf);letter-spacing:-.01em;margin:0 0 8px}
