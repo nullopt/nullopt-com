@@ -21,6 +21,15 @@ class Media(unittest.TestCase):
         sec = section(read(self.r.public, "projects/lister"), "Screenshot")
         self.assertRegex(sec, r'<img[^>]+class="shot"')
 
+    def test_gif_and_jpeg_listing_images(self):
+        # b.png returns 500, so passing proves the .gif / .jpeg file was the one fetched
+        for slug in ("gif", "jpeg"):
+            sec = section(read(self.r.public, "projects/" + slug), "Screenshot")
+            self.assertRegex(sec, r'<img[^>]+class="shot"')
+
+    def test_cpp_language_builds(self):
+        self.assertNotIn(">Screenshot<", read(self.r.public, "projects/cpp"))
+
     def test_code_example_not_on_project_page(self):
         self.assertNotIn(">Screenshot<", read(self.r.public, "projects/coder"))
 

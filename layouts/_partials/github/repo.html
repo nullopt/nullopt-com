@@ -38,7 +38,9 @@
 {{- if $wantListing -}}
   {{- $lRes := partial "github/fetch.html" (dict "url" (printf "%s/contents/listing" $base) "accept" $json "repo" $repo "required" false) -}}
   {{- with $lRes -}}
-    {{- range .Content | string | transform.Unmarshal (dict "format" "json") -}}
+    {{- $entries := .Content | string | transform.Unmarshal (dict "format" "json") -}}
+    {{- if not (reflect.IsSlice $entries) }}{{ $entries = slice }}{{ end -}}
+    {{- range $entries -}}
       {{- if and (eq .type "file") .download_url -}}
         {{- $listing = $listing | append (dict "name" .name "url" .download_url) -}}
       {{- end -}}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "A.gif",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Gif/A.gif"
+  },
+  {
+    "name": "b.png",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Gif/b.png"
+  }
+]

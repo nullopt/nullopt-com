@@ -7,15 +7,19 @@
   {{- $out = dict "kind" "image" "image" $img -}}
 {{- end -}}
 {{- if eq $out.kind "" -}}
-  {{- range sort .listing "name" -}}
-    {{- if and (eq $out.kind "") (findRE `(?i)\.(png|webp)$` .name) -}}
+  {{- $keyed := slice -}}
+  {{- range .listing -}}{{- $keyed = $keyed | append (dict "k" (lower .name) "name" .name "url" .url) -}}{{- end -}}
+  {{- range sort $keyed "k" -}}
+    {{- if and (eq $out.kind "") (findRE `(?i)\.(png|jpe?g|webp|gif)$` .name) -}}
       {{- $res := partial "github/fetch.html" (dict "url" .url "accept" "image/*" "repo" $.repo "required" true) -}}
       {{- $out = dict "kind" "image" "image" $res -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- if and (eq $out.kind "") .language -}}
-  {{- $re := printf `(?s)<div class="highlight highlight-source-%s[^"]*"[^>]*>\s*<pre[^>]*>.*?</pre>` (lower .language | replaceRE `[^a-z0-9+-]` "") -}}
+  {{- $names := dict "C#" "cs" "C++" "c++" "JavaScript" "js" "TypeScript" "ts" "Shell" "shell" "Objective-C" "objc" -}}
+  {{- $suffix := index $names .language | default (lower .language) | replaceRE `[.+*?()|\[\]{}^$\\]` `\$0` -}}
+  {{- $re := printf `(?s)<div class="highlight highlight-source-%s(?:\s[^"]*)?"[^>]*>\s*<pre[^>]*>.*?</pre>` $suffix -}}
   {{- with index (findRE $re .readme 1) 0 -}}
     {{- $out = dict "kind" "code" "code" (index (findRE `(?s)<pre.*</pre>` .) 0) -}}
   {{- end -}}

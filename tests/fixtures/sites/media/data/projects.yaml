@@ -15,3 +15,15 @@
   group: runescape
   audience: players
   summary: Bare plugin
+- repo: Gif
+  group: runescape
+  audience: players
+  summary: Gif plugin
+- repo: Jpeg
+  group: runescape
+  audience: players
+  summary: Jpeg plugin
+- repo: Cpp
+  group: runescape
+  audience: players
+  summary: Cpp plugin

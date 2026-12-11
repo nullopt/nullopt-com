@@ -1,0 +1,12 @@
+[
+  {
+    "name": "a.jpeg",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Jpeg/a.jpeg"
+  },
+  {
+    "name": "b.png",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Jpeg/b.png"
+  }
+]
