@@ -1,0 +1,30 @@
+{{- /* One section page per project, one page per release. */ -}}
+{{- range partial "project/all.html" site }}
+  {{- $p := . }}
+  {{- $.AddPage (dict
+    "path" $p.slug
+    "kind" "section"
+    "title" $p.name
+    "dates" (dict "date" $p.updated "lastmod" $p.updated)
+    "params" (dict "layout" "project" "project" $p.slug)
+  ) }}
+  {{- range $p.releases }}
+    {{- $r := . }}
+    {{- $summary := "" }}
+    {{- range split (replace $r.body "\r\n" "\n") "\n\n" }}
+      {{- $b := trim . " \n\t" }}
+      {{- if and (not $summary) $b (not (hasPrefix $b "#")) }}
+        {{- $summary = $b | replaceRE `!?\[([^\]]*)\]\([^)]*\)` "$1" | replaceRE "[*_`>]" "" | replaceRE `\s+` " " | strings.TrimSpace }}
+      {{- end }}
+    {{- end }}
+    {{- $summary = $summary | truncate 240 "" }}
+    {{- $.AddPage (dict
+      "path" (printf "%s/releases/%s" $p.slug (replace $r.tag "/" "-" | urlize))
+      "kind" "page"
+      "title" (printf "%s %s" $p.name $r.tag)
+      "dates" (dict "date" $r.date "lastmod" $r.date)
+      "content" (dict "mediaType" "text/markdown" "value" $r.body)
+      "params" (dict "entry" "release" "project" $p.slug "tag" $r.tag "version" (strings.TrimPrefix "v" $r.tag) "summary" $summary "url" $r.url)
+    ) }}
+  {{- end }}
+{{- end }}

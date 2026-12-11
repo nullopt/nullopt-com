@@ -1,0 +1,6 @@
+{{- /* The project dict whose slug matches the argument; build fails if none does. */ -}}
+{{- $slug := . -}}
+{{- range partial "project/all.html" . -}}
+  {{- if eq .slug $slug -}}{{- return . -}}{{- end -}}
+{{- end -}}
+{{- errorf "unknown project %q" $slug -}}

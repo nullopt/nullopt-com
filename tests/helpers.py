@@ -54,8 +54,8 @@ def build(scenario, env=None):
 
 
 def read(public, url_path):
-    """Read a built page (<url_path>/index.html) or file (if url_path has an extension)."""
+    """Read a built page (<url_path>/index.html) or file (if url_path has an extension and is not a directory)."""
     p = Path(public) / url_path.strip("/")
-    if not p.suffix:
+    if p.is_dir() or not p.suffix:
         p = p / "index.html"
     return p.read_text(encoding="utf-8")

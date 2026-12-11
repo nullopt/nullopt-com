@@ -11,12 +11,14 @@
 {{- end -}}
 
 {{- $readme := "" -}}
-{{- with partial "github/fetch.html" (dict "url" (printf "%s/readme" $base) "accept" "application/vnd.github.html+json" "repo" $repo "required" false) -}}
+{{- $readmeRes := partial "github/fetch.html" (dict "url" (printf "%s/readme" $base) "accept" "application/vnd.github.html+json" "repo" $repo "required" false) -}}
+{{- with $readmeRes -}}
   {{- $readme = .Content | string -}}
 {{- end -}}
 
 {{- $releases := slice -}}
-{{- with partial "github/fetch.html" (dict "url" (printf "%s/releases?per_page=30" $base) "accept" $json "repo" $repo "required" false) -}}
+{{- $relRes := partial "github/fetch.html" (dict "url" (printf "%s/releases?per_page=30" $base) "accept" $json "repo" $repo "required" false) -}}
+{{- with $relRes -}}
   {{- range .Content | string | transform.Unmarshal (dict "format" "json") -}}
     {{- if not (or .draft .prerelease) -}}
       {{- $releases = $releases | append (dict
