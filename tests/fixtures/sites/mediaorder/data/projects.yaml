@@ -1,0 +1,10 @@
+- repo: Bare
+  group: runescape
+  order: 1
+  audience: players
+  summary: Bare plugin
+- repo: Lister
+  group: runescape
+  order: 2
+  audience: players
+  summary: Lister plugin

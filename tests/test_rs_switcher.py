@@ -38,7 +38,7 @@ class Switcher(unittest.TestCase):
         self.assertRegex(p, r'data-rs="shot"[^>]*hidden')
 
     def test_code_panel(self):
-        self.assertRegex(self.panel(), r'id="rs-media-coder"[\s\S]*?<pre class="rs-code"[\s\S]*?menukit\.For')
+        self.assertRegex(self.panel(), r'id="rs-media-coder"[\s\S]*?<div class="rs-code"[\s\S]*?menukit\.For')
 
     def test_code_picks_language_block(self):
         f = figure(self.panel(), "coder")
@@ -59,11 +59,27 @@ class Switcher(unittest.TestCase):
             self.assertRegex(self.panel(), rf'<a class="rs-row" href="/projects/{slug}/" data-rs="{slug}"')
 
 
+class FirstHasNoMedia(unittest.TestCase):
+    def test_second_is_featured(self):
+        h = read(build("mediaorder").public, "")
+        p = h[h.index('class="rs'):h.index('class="body')]
+        self.assertIn("data-rs-switch", p)
+        self.assertRegex(p, r'id="rs-media-lister"(?![^>]*hidden)')
+        self.assertRegex(p, r'id="rs-feat-lister"(?![^>]*hidden)')
+        self.assertRegex(p, r'id="rs-feat-bare"[^>]*hidden')
+        self.assertRegex(p, r'data-rs="lister"[^>]*hidden')
+
+
 class SwitcherFallbacks(unittest.TestCase):
     def test_no_switch_when_no_media(self):
         p = read(build("unreleased").public, "")
         self.assertNotIn("data-rs-switch", p)
         self.assertIn("rs-solo", p)
+
+    def test_single_runescape_project_has_no_switch(self):
+        p = read(build("unreleased").public, "")
+        self.assertEqual(p.count('class="rs-row"'), 0)
+        self.assertNotIn("data-rs-switch", p)
 
     def test_basic_still_has_featured_link(self):
         self.assertIn('href="/projects/plug-live/"', read(build("basic").public, ""))

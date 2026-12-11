@@ -24,7 +24,7 @@
         const on = f.id === 'rs-media-' + slug;
         if (!on) { f.classList.remove('is-on'); f.hidden = true; return; }
         f.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('is-on')));
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (!f.hidden) f.classList.add('is-on'); }));
       });
       rs.querySelectorAll('.feat').forEach((f) => { f.hidden = f.id !== 'rs-feat-' + slug; });
       rows.forEach((r) => { r.hidden = r.dataset.rs === slug; });
@@ -34,12 +34,14 @@
     const act = (e) => {
       const row = e.target.closest('a.rs-row[data-rs]');
       if (!row || !rs.contains(row)) return false;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (e.type === 'click' && e.button !== 0)) return false;
       e.preventDefault();
       show(row.dataset.rs);
       return true;
     };
     rs.addEventListener('click', act);
     rs.addEventListener('keydown', (e) => {
+      if (e.repeat && e.key === 'Enter' && e.target.closest('.feat')) { e.preventDefault(); return; }
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') act(e);
     });
   }

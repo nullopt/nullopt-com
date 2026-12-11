@@ -14,8 +14,8 @@
 <div class="rs-img">
 {{- range $rs }}{{ $m := .media }}{{ if $m.kind }}
 <figure class="rs-media{{ if eq .slug $active.slug }} is-on{{ end }}" id="rs-media-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}>
-{{- if eq $m.kind "image" }}{{ $i := $m.image.Fit "1200x1200 webp" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .name }} screenshot"{{ if ne .slug $active.slug }} loading="lazy"{{ end }}>
-{{- else }}{{ $m.code | replaceRE `^<pre\b` `<pre class="rs-code"` | safeHTML }}{{ end -}}
+{{- if eq $m.kind "image" }}{{ $i := $m.image.Fit "1200x1200 webp" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .name }} screenshot">
+{{- else }}<div class="rs-code">{{ $m.code | safeHTML }}</div>{{ end -}}
 </figure>
 {{- end }}{{ end }}
 </div>
