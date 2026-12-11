@@ -20,6 +20,12 @@ class Switcher(unittest.TestCase):
         h = self.html
         return h[h.index('class="rs'):h.index('class="body')]
 
+    def test_images_fit_without_cropping(self):
+        r = build_cached("media")
+        css = next((r.public / "css").glob("main.min.*.css")).read_text()
+        self.assertIn("object-fit:contain", css)
+        self.assertNotIn("object-fit:cover", css)
+
     def test_switch_attribute(self):
         self.assertIn("data-rs-switch", self.panel())
 

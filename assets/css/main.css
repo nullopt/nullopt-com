@@ -24,11 +24,11 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .rs{margin:32px var(--edge) 0;border:1px solid var(--line);border-radius:16px;background:var(--raise);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .rs-solo{grid-template-columns:minmax(0,1fr)}
 .rs-img{position:relative;min-height:320px;background:var(--well)}
-.rs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;display:block}
+.rs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .rs [hidden]{display:none}
 .rs-media{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .15s var(--ease)}
 .rs-media.is-on{opacity:1}
-.rs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;display:block}
+.rs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 /* code panel: 24px padding on desktop, 20px (the phone page-edge) on phones, where 24px wastes width */
 .rs-code{position:absolute;inset:0;overflow:auto;padding:24px;background:var(--well);color:var(--ink2)}
 .rs-code pre{margin:0;padding:0;border:0;border-radius:0;overflow:visible;color:inherit;background:none;font:400 13px/1.6 'JetBrains Mono',ui-monospace,Consolas,monospace;tab-size:4;white-space:pre}
