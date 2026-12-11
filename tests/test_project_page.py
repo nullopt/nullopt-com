@@ -130,3 +130,9 @@ class UnreleasedTests(unittest.TestCase):
         self.assertIn(">RuneScape 3<", html)
         self.assertNotIn(">Other tools<", html)
         self.assertIn('aria-current="page"', html)
+
+    def test_release_without_url_omits_github_link(self):
+        html = read(self.r.public, "projects/plug-idle/releases/v0.1.0")
+        self.assertNotIn("View on GitHub", html)
+        self.assertNotIn('href=""', html)
+        self.assertIn('href="/projects/plug-idle/"', html)
