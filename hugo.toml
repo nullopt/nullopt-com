@@ -24,5 +24,5 @@ extended = true
 allowContent = ['^text/markdown', '^application/json', '^application/vnd\.github\.html\+json']
 
 [security.http]
-urls = ['^https://api\.github\.com/']
+urls = ['^https://api\.github\.com/', '^https://raw\.githubusercontent\.com/']
 mediaTypes = ['^application/json', '^application/vnd\.github\.html\+json']

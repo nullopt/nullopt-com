@@ -1,0 +1,17 @@
+[
+  {
+    "name": "b.png",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Lister/b.png"
+  },
+  {
+    "name": "a.webp",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Lister/a.webp"
+  },
+  {
+    "name": "notes.md",
+    "type": "file",
+    "download_url": "{{SERVER}}/raw/Lister/notes.md"
+  }
+]

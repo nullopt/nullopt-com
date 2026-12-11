@@ -1,0 +1,23 @@
+{{- /* dict screenshot repo language readme listing -> dict kind ("image"|"code"|"") image code.
+     Order: curated screenshot, first image in the repo's listing/ folder (alphabetical), first README code block in the project language. */ -}}
+{{- $out := dict "kind" "" -}}
+{{- with .screenshot -}}
+  {{- $img := resources.Get . -}}
+  {{- if not $img }}{{ errorf "project %s: screenshot %q not found in assets" $.repo . }}{{ end -}}
+  {{- $out = dict "kind" "image" "image" $img -}}
+{{- end -}}
+{{- if eq $out.kind "" -}}
+  {{- range sort .listing "name" -}}
+    {{- if and (eq $out.kind "") (findRE `(?i)\.(png|webp)$` .name) -}}
+      {{- $res := partial "github/fetch.html" (dict "url" .url "accept" "image/*" "repo" $.repo "required" true) -}}
+      {{- $out = dict "kind" "image" "image" $res -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (eq $out.kind "") .language -}}
+  {{- $re := printf `(?s)<div class="highlight highlight-source-%s[^"]*"[^>]*>\s*<pre[^>]*>.*?</pre>` (lower .language | replaceRE `[^a-z0-9+-]` "") -}}
+  {{- with index (findRE $re .readme 1) 0 -}}
+    {{- $out = dict "kind" "code" "code" (index (findRE `(?s)<pre.*</pre>` .) 0) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

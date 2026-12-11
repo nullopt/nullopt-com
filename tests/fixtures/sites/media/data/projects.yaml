@@ -1,0 +1,17 @@
+- repo: Shot
+  group: runescape
+  audience: players
+  screenshot: screenshots/shot.png
+  summary: Shot plugin
+- repo: Lister
+  group: runescape
+  audience: players
+  summary: Lister plugin
+- repo: Coder
+  group: runescape
+  audience: players
+  summary: Coder plugin
+- repo: Bare
+  group: runescape
+  audience: players
+  summary: Bare plugin

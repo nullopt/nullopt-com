@@ -1,5 +1,7 @@
-{{- /* partialCached "github/repo.html" repo repo -> dict meta readme releases */ -}}
-{{- $repo := . -}}
+{{- /* partialCached "github/repo.html" (dict "repo" r "listing" bool) r -> dict meta readme releases listing.
+     listing: slice of dict name url for files in contents/listing; only fetched when .listing is true, else []. */ -}}
+{{- $repo := .repo -}}
+{{- $wantListing := .listing | default false -}}
 {{- $base := printf "%s/repos/%s/%s" site.Params.githubAPI site.Params.owner $repo -}}
 {{- $json := "application/vnd.github+json" -}}
 {{- $metaRes := partial "github/fetch.html" (dict "url" $base "accept" $json "repo" $repo "required" true) -}}
@@ -31,4 +33,16 @@
   {{- end -}}
   {{- $releases = sort $releases "date" "desc" -}}
 {{- end -}}
-{{- return (dict "meta" $meta "readme" $readme "releases" $releases) -}}
+
+{{- $listing := slice -}}
+{{- if $wantListing -}}
+  {{- $lRes := partial "github/fetch.html" (dict "url" (printf "%s/contents/listing" $base) "accept" $json "repo" $repo "required" false) -}}
+  {{- with $lRes -}}
+    {{- range .Content | string | transform.Unmarshal (dict "format" "json") -}}
+      {{- if and (eq .type "file") .download_url -}}
+        {{- $listing = $listing | append (dict "name" .name "url" .download_url) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "meta" $meta "readme" $readme "releases" $releases "listing" $listing) -}}

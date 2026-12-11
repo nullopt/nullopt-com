@@ -35,12 +35,10 @@
 <section class="sec"><h3>Quick start</h3><pre><code>{{ . }}</code></pre></section>
 {{- end }}
 {{- end }}
-{{- with $p.screenshot }}
-{{- $img := resources.Get . }}
-{{- if not $img }}{{ errorf "project %s: screenshot %q not found in assets" $p.repo . }}{{ end }}
-{{- $img = $img.Fit "1200x1200 webp" }}
+{{- with $p.media }}{{ if eq .kind "image" }}
+{{- $img := .image.Fit "1200x1200 webp" }}
 <section class="sec"><h3>Screenshot</h3><img class="shot" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.name }} screenshot" loading="lazy"></section>
-{{- end }}
+{{- end }}{{ end }}
 <section class="sec"><h3>Docs</h3><div class="links" style="margin-top:0">
 {{- if $p.readme }}<a href="#readme">README</a>{{ end }}
 {{- with $p.homepage }}<a href="{{ . }}">Website</a>{{ end }}
