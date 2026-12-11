@@ -1,0 +1,12 @@
+{{- /* partial "ui/install.html" project -> install block; first match wins */ -}}
+{{- if .modio -}}
+<p class="txt" style="margin-bottom:12px">Subscribe on mod.io and it appears in the game's plugin list</p>
+<a class="mod" href="{{ .modio }}">Get it on mod.io</a>
+{{- else if and .install (eq .audience "developers") -}}
+<p class="txt" style="margin-bottom:12px">Add it to your plugin's <code>plugin.json</code></p>
+<pre>{{ .install }}</pre>
+{{- else if .install -}}
+<div class="inst" style="margin-top:0"><code>{{ .install }}</code><button type="button" data-copy>Copy</button></div>
+{{- else -}}
+<p class="txt">Not released yet. When there is something to install, it shows up here and in the updates below.</p>
+{{- end -}}

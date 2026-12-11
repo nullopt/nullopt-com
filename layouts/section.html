@@ -1,4 +1,61 @@
 {{ define "main" }}
+{{- if eq .Params.layout "project" }}
+{{- $p := partial "project/bySlug.html" .Params.project }}
+<div class="body"><main class="main">
+<div class="crumb"><a href="/projects/">Projects</a> / {{ if eq $p.group "runescape" }}RuneScape 3 / {{ end }}{{ $p.name }}</div>
+<h1 class="ph">{{ $p.name }}</h1>
+{{- with $p.summary }}
+<p class="txt">{{ . }}</p>
+{{- end }}
+<div class="facts">
+{{- if eq $p.group "runescape" }}
+<span>{{ partial "ui/slot.html" $p.released }}{{ if $p.released }}On mod.io{{ else }}{{ $p.status }}{{ end }}</span>
+<span>{{ partial "ui/audience.html" $p.audience }}</span>
+{{- with $p.language }}<span>{{ . }} · RuneScape 3 Client API</span>{{ end }}
+{{- else }}
+{{- with $p.version }}<span class="mono">{{ . }}</span>{{ end }}
+{{- with $p.language }}<span>{{ . }}</span>{{ end }}
+{{- with $p.license }}<span>{{ . }}</span>{{ end }}
+<span>Updated {{ $p.updated.Format "Jan 2, 2006" }}</span>
+{{- end }}
+<a href="{{ $p.repoURL }}">GitHub ↗</a>
+</div>
+<section class="sec"><h3>Install</h3>{{ partial "ui/install.html" $p }}</section>
+{{- with $p.quickstart }}
+{{- if reflect.IsSlice . }}
+<section class="sec"><h3>How it works</h3><ol class="steps">{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>
+{{- else }}
+<section class="sec"><h3>Quick start</h3><pre><code>{{ . }}</code></pre></section>
+{{- end }}
+{{- end }}
+{{- with $p.screenshot }}
+{{- $img := resources.Get . }}
+{{- if not $img }}{{ errorf "project %s: screenshot %q not found in assets" $p.repo . }}{{ end }}
+{{- $img = $img.Fit "1200x1200 webp" }}
+<section class="sec"><h3>Screenshot</h3><img class="shot" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.name }} screenshot" loading="lazy"></section>
+{{- end }}
+<section class="sec"><h3>Docs</h3><div class="links" style="margin-top:0">
+{{- if $p.readme }}<a href="#readme">README</a>{{ end }}
+{{- with $p.homepage }}<a href="{{ . }}">Website</a>{{ end }}
+<a href="{{ $p.repoURL }}/releases">Changelog</a><a href="{{ $p.repoURL }}/issues">Report an issue</a></div></section>
+<section class="sec"><h3>Updates</h3>
+{{- $entries := partial "feed/entries.html" (dict "project" $p.slug) }}
+{{- range $entries }}{{ partial "ui/feed-item.html" . }}{{ else }}
+<p class="quiet">No updates yet</p>
+{{- end }}
+</section>
+{{- /* Task 6 adds the story section here. */ -}}
+{{- if $p.readme }}
+<section id="readme" class="sec readme"><h3>README</h3>{{ partial "readme/rewrite.html" (dict "html" $p.readme "repo" $p.repo) | safeHTML }}</section>
+{{- end }}
+</main>{{ partial "ui/shelf.html" (dict "current" $p.slug) }}</div>
+{{- else }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
+<ul>
+{{- range partial "project/all.html" site }}
+  <li><a href="/projects/{{ .slug }}/">{{ .name }}</a></li>
+{{- end }}
+</ul>
+{{- end }}
 {{ end }}

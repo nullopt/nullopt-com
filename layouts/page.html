@@ -1,4 +1,15 @@
 {{ define "main" }}
+{{- if eq .Params.entry "release" }}
+{{- $p := partial "project/bySlug.html" .Params.project }}
+<div class="body"><main class="main">
+<div class="crumb"><a href="/projects/">Projects</a> / <a href="/projects/{{ $p.slug }}/">{{ $p.name }}</a> / {{ .Params.tag }}</div>
+<h1 class="ph">{{ $p.name }} {{ .Params.tag }}</h1>
+<div class="meta"><span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span></div>
+<div class="txt">{{ .Content }}</div>
+<div class="links"><a href="/projects/{{ $p.slug }}/">{{ $p.name }} →</a><a href="{{ .Params.url }}">View on GitHub ↗</a></div>
+</main>{{ partial "ui/shelf.html" (dict "current" $p.slug) }}</div>
+{{- else }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
+{{- end }}
 {{ end }}

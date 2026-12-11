@@ -1,0 +1,7 @@
+{{- /* partial "readme/rewrite.html" (dict "html" string "repo" string) -> HTML with relative src/href made absolute */ -}}
+{{- $repo := .repo -}}
+{{- /* GitHub's wrapper carries id="readme"; the page's own section owns that id. */ -}}
+{{- return (.html
+  | replaceRE `\sid="readme"` ""
+  | replaceRE `src="([^"#:][^":]*)"` (printf `src="https://raw.githubusercontent.com/nullopt/%s/HEAD/$1"` $repo)
+  | replaceRE `href="([^"#:][^":]*)"` (printf `href="https://github.com/nullopt/%s/blob/HEAD/$1"` $repo)) -}}

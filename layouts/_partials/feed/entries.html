@@ -1,0 +1,10 @@
+{{- /* partial "feed/entries.html" (dict "project" slug) -> release and note pages, newest first; "" = all projects */ -}}
+{{- $proj := .project | default "" -}}
+{{- $out := slice -}}
+{{- range site.RegularPages.ByDate.Reverse -}}
+  {{- $e := .Params.entry | default "" -}}
+  {{- if and (in (slice "release" "note") $e) (or (eq $proj "") (eq (.Params.project | default "") $proj)) -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

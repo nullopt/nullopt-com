@@ -12,9 +12,12 @@
     {{- $r := . }}
     {{- $summary := "" }}
     {{- range split (replace $r.body "\r\n" "\n") "\n\n" }}
-      {{- $b := trim . " \n\t" }}
-      {{- if and (not $summary) $b (not (hasPrefix $b "#")) }}
-        {{- $summary = $b | replaceRE `!?\[([^\]]*)\]\([^)]*\)` "$1" | replaceRE "[*_`>]" "" | replaceRE `\s+` " " | strings.TrimSpace }}
+      {{- $b := trim . " \n\t" | replaceRE `(?m)^#{1,6}[^\n]*\n?` "" | replaceRE `(?mi)^\W*Full Changelog\W*:.*$` "" | strings.TrimSpace }}
+      {{- if and (not $summary) $b (not (hasPrefix $b "<")) (not (hasPrefix $b "```")) (not (findRE `^([-*_]\s*){3,}$` $b)) }}
+        {{- if findRE `^([*+-]|\d+\.)\s` $b }}
+          {{- $b = index (split $b "\n") 0 | replaceRE `^([*+-]|\d+\.)\s+` "" }}
+        {{- end }}
+        {{- $summary = $b | replaceRE `!?\[([^\]]*)\]\([^)]*\)` "$1" | replaceRE "`" "" | replaceRE `(?m)^>\s?` "" | replaceRE `\*\*?` "" | replaceRE `(^|\s)_|_(\s|$)` "$1$2" | replaceRE `\s+` " " | strings.TrimSpace }}
       {{- end }}
     {{- end }}
     {{- $summary = $summary | truncate 240 "" }}

@@ -7,5 +7,14 @@
     "html_url": "https://github.com/nullopt/x/releases/tag/release/1.2",
     "draft": false,
     "prerelease": false
+  },
+  {
+    "tag_name": "v0.9.0",
+    "name": "v0.9.0",
+    "published_at": "2026-10-01T09:00:00Z",
+    "body": "## What's Changed\n* Add X by @u in #3\n* Fix Y\n\n**Full Changelog**: https://github.com/nullopt/tooly/compare/v0.8.0...v0.9.0",
+    "html_url": "https://github.com/nullopt/x/releases/tag/v0.9.0",
+    "draft": false,
+    "prerelease": false
   }
 ]
