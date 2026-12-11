@@ -1,1 +1,24 @@
-[]
+- repo: Dance-Dance-Rotation
+  name: Dance Dance Rotation
+  group: runescape
+  audience: players
+  summary: Turns a PvM rotation into a rhythm game on your own action bars. Practise at the War's Retreat dummies and get ranked from AAA to E.
+  status: Not on mod.io yet
+  screenshot: screenshots/dance-dance-rotation.png
+  quickstart:
+    - Open the plugin from its ribbon icon and pick a rotation
+    - It finds every ability of that rotation on your action bars and lists anything missing
+    - Press Start, then use the first ability; squares fall onto your slots
+    - Afterwards, Results shows your rank, accuracy and best combo
+- repo: Noticeboard
+  group: runescape
+  audience: players
+  summary: Form boss groups. A host pins a notice with requirements, and players see at a glance whether they qualify.
+  status: Design stage
+- repo: menukit
+  name: MenuKit
+  group: runescape
+  audience: developers
+  summary: Shared right-click menus for RuneScape 3 Client API plugins. Add an entry in about 8 lines.
+  status: 1.0 not released yet
+  install: '"requiredDependencies": { "menukit": "menukit" }'
