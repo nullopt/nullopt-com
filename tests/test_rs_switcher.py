@@ -23,6 +23,18 @@ class Switcher(unittest.TestCase):
     def test_switch_attribute(self):
         self.assertIn("data-rs-switch", self.panel())
 
+    def test_entries_expand_in_place(self):
+        # each project's expanded block sits in its own list position, between its neighbours' rows
+        p = self.panel()
+        order = ["shot", "lister", "coder", "bare", "gif", "jpeg", "cpp"]
+        items = re.findall(r'<div class="rs-item" data-item="([^"]+)">', p)
+        self.assertEqual(items, order)
+        segments = p.split('<div class="rs-item" data-item="')[1:]
+        for slug, seg in zip(order, segments):
+            self.assertTrue(seg.startswith(slug + '"'))
+            self.assertIn(f'id="rs-feat-{slug}"', seg)
+            self.assertIn(f'data-rs="{slug}"', seg)
+
     def test_media_for_every_project_with_media(self):
         p = self.panel()
         for slug in ["shot", "lister", "coder", "gif", "jpeg", "cpp"]:

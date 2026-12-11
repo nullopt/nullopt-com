@@ -43,8 +43,9 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .feat p{margin:0 0 16px;color:var(--ink2)}
 .mod{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--bf);background:var(--acc);color:var(--on-acc);border-radius:8px;padding:8px 12px;min-height:36px;transition:background-color .15s var(--ease)}
 .mod:hover{color:var(--on-acc);background:color-mix(in oklab,var(--acc) 88%,#fff)}
-.rs-rows{margin-top:auto;padding-top:20px}
-.rs-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.rs-item+.rs-item{border-top:1px solid var(--line)}
+.rs-item .feat{padding:12px 0 4px}.rs-item:first-child .feat{padding-top:0}
+.rs-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 0;cursor:pointer}
 .rs-row .slot{transform:translateY(1px)}
 .rs-row b{font:500 15px var(--hf)}
 .rs-row p{grid-column:2;margin:0;font-size:13px;color:var(--ink2)}

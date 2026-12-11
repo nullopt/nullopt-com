@@ -23,12 +23,17 @@
 </div>
 {{- end }}
 <div class="rs-body"><p class="rs-h"><b>RuneScape 3 plugins</b> · my main focus right now, installed from mod.io</p>
-{{- range $rs }}{{ if or $switch (eq .slug $active.slug) }}
-<div class="feat" id="rs-feat-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}><span class="who">{{ partial "ui/audience.html" .audience }}</span><h3><a href="/projects/{{ .slug }}/">{{ .name }}</a></h3>{{ with .summary }}<p>{{ . }}</p>{{ end }}{{ if and .released .modio }}<a class="mod" href="{{ .modio }}">Get it on mod.io</a>{{ end }}</div>
-{{- end }}{{ end }}
-<div class="rs-rows">
-{{- range $rs }}{{ $on := eq .slug $active.slug }}{{ if or $switch (not $on) }}
+{{- /* Entries stay in list order; the active one shows its expanded block in place of its row. */ -}}
+<div class="rs-list">
+{{- range $rs }}{{ $on := eq .slug $active.slug }}
+<div class="rs-item" data-item="{{ .slug }}">
+{{- if or $switch $on }}
+<div class="feat" id="rs-feat-{{ .slug }}"{{ if not $on }} hidden{{ end }}><span class="who">{{ partial "ui/audience.html" .audience }}</span><h3><a href="/projects/{{ .slug }}/">{{ .name }}</a></h3>{{ with .summary }}<p>{{ . }}</p>{{ end }}{{ if and .released .modio }}<a class="mod" href="{{ .modio }}">Get it on mod.io</a>{{ end }}</div>
+{{- end }}
+{{- if or $switch (not $on) }}
 <a class="rs-row" href="/projects/{{ .slug }}/"{{ if $switch }} data-rs="{{ .slug }}"{{ if $on }} hidden{{ end }}{{ end }}>{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
-{{- end }}{{ end }}
+{{- end }}
+</div>
+{{- end }}
 </div></div></section>
 {{- end -}}
