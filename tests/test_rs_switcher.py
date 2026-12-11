@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from tests.helpers import build, read
+from tests.helpers import build, build_cached, read
 
 
 def figure(panel, slug):
@@ -12,7 +12,7 @@ def figure(panel, slug):
 class Switcher(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        r = build("media")
+        r = build_cached("media")
         assert r.code == 0, r.log
         cls.html = read(r.public, "")
 
@@ -27,7 +27,24 @@ class Switcher(unittest.TestCase):
         p = self.panel()
         for slug in ["shot", "lister", "coder", "gif", "jpeg", "cpp"]:
             self.assertIn(f'id="rs-media-{slug}"', p)
-        self.assertNotIn('id="rs-media-bare"', p)
+
+    def test_every_row_has_a_figure(self):
+        p = self.panel()
+        slugs = re.findall(r'data-rs="([^"]+)"', p)
+        self.assertEqual(len(slugs), 7)
+        for slug in slugs:
+            self.assertIn(f'id="rs-media-{slug}"', p)
+
+    def test_placeholder_for_project_without_media(self):
+        f = figure(self.panel(), "bare")
+        self.assertRegex(f, r'^<figure class="rs-media rs-ph[ "]')
+        self.assertIn("Bare", f)
+        self.assertIn('class="slot', f)
+
+    def test_lazy_inactive_priority_active(self):
+        p = self.panel()
+        self.assertIn("fetchpriority", figure(p, "shot"))
+        self.assertIn('loading="lazy"', figure(p, "gif"))
 
     def test_only_first_active(self):
         p = self.panel()
@@ -80,6 +97,14 @@ class SwitcherFallbacks(unittest.TestCase):
         p = read(build("unreleased").public, "")
         self.assertEqual(p.count('class="rs-row"'), 0)
         self.assertNotIn("data-rs-switch", p)
+
+    def test_two_projects_without_media_are_solo(self):
+        r = build("nomedia")
+        self.assertEqual(r.code, 0, r.log)
+        p = read(r.public, "")
+        self.assertNotIn("data-rs-switch", p)
+        self.assertIn("rs-solo", p)
+        self.assertNotIn("rs-media", p)
 
     def test_basic_still_has_featured_link(self):
         self.assertIn('href="/projects/plug-live/"', read(build("basic").public, ""))

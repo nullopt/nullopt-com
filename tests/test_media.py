@@ -1,13 +1,13 @@
 import unittest
 
-from tests.helpers import build, read
+from tests.helpers import build, build_cached, read
 from tests.test_project_page import section
 
 
 class Media(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.r = build("media")
+        cls.r = build_cached("media")
 
     def test_builds(self):
         self.assertEqual(self.r.code, 0, self.r.log)
@@ -42,3 +42,10 @@ class MediaErr(unittest.TestCase):
         r = build("mediaerr")
         self.assertNotEqual(r.code, 0)
         self.assertIn("github: Broken:", r.log)
+
+
+class MediaBadImage(unittest.TestCase):
+    def test_non_image_listing_file_fails_build(self):
+        r = build("mediabadimg")
+        self.assertNotEqual(r.code, 0)
+        self.assertIn('github: Badimg: listing file "x.png" is not an image', r.log)

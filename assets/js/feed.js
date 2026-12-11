@@ -15,9 +15,9 @@
   if (rs) {
     const rows = rs.querySelectorAll('a.rs-row[data-rs]');
     rows.forEach((r) => {
+      // rows stay <a role="button"> on purpose: without JS they remain plain links to the project page
       r.setAttribute('role', 'button');
       r.setAttribute('aria-controls', 'rs-feat-' + r.dataset.rs);
-      r.setAttribute('aria-expanded', 'false');
     });
     const show = (slug) => {
       rs.querySelectorAll('.rs-media').forEach((f) => {
@@ -28,7 +28,8 @@
       });
       rs.querySelectorAll('.feat').forEach((f) => { f.hidden = f.id !== 'rs-feat-' + slug; });
       rows.forEach((r) => { r.hidden = r.dataset.rs === slug; });
-      const link = rs.querySelector('#rs-feat-' + slug + ' h3 a');
+      const feat = document.getElementById('rs-feat-' + slug);
+      const link = feat && feat.querySelector('h3 a');
       if (link) link.focus();
     };
     const act = (e) => {

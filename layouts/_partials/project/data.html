@@ -9,7 +9,7 @@
 {{- if and (eq $group "runescape") (not (in (slice "players" "developers") $audience)) -}}
   {{- errorf "project %s: runescape projects need audience players or developers, got %q" $repo $audience -}}
 {{- end -}}
-{{- $gh := partialCached "github/repo.html" (dict "repo" $repo "listing" (eq $group "runescape")) $repo -}}
+{{- $gh := partialCached "github/repo.html" (dict "repo" $repo "listing" (and (eq $group "runescape") (not $e.screenshot))) $repo -}}
 {{- $meta := $gh.meta -}}
 {{- $modio := $e.modio | default "" -}}
 {{- $updated := time.AsTime $meta.pushed_at -}}
@@ -20,10 +20,8 @@
 {{- end -}}
 {{- $license := "" -}}
 {{- with $meta.license }}{{ $license = .spdx_id | default "" }}{{ end -}}
-{{- $media := dict "kind" "" -}}
-{{- if eq $group "runescape" -}}
-  {{- $media = partial "project/media.html" (dict "screenshot" ($e.screenshot | default "") "repo" $repo "language" ($meta.language | default "") "readme" $gh.readme "listing" $gh.listing) -}}
-{{- end -}}
+{{- $rsGroup := eq $group "runescape" -}}
+{{- $media := partial "project/media.html" (dict "screenshot" ($e.screenshot | default "") "repo" $repo "language" (cond $rsGroup ($meta.language | default "") "") "readme" (cond $rsGroup $gh.readme "") "listing" $gh.listing) -}}
 {{- return (dict
   "slug" ($e.slug | default (lower $repo))
   "name" ($e.name | default $repo)

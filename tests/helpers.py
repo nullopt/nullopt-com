@@ -59,3 +59,13 @@ def read(public, url_path):
     if p.is_dir() or not p.suffix:
         p = p / "index.html"
     return p.read_text(encoding="utf-8")
+
+
+_cache = {}
+
+
+def build_cached(scenario):
+    """build(scenario) once per process; callers must treat the result as read-only."""
+    if scenario not in _cache:
+        _cache[scenario] = build(scenario)
+    return _cache[scenario]

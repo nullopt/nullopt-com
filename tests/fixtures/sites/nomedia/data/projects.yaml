@@ -1,0 +1,10 @@
+- repo: One
+  group: runescape
+  order: 1
+  audience: players
+  summary: One plugin
+- repo: Two
+  group: runescape
+  order: 2
+  audience: players
+  summary: Two plugin

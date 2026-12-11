@@ -1,0 +1,4 @@
+- repo: tooly
+  group: tools
+  screenshot: screenshots/plug-live.png
+  summary: "A tiny tool"

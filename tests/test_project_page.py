@@ -18,6 +18,14 @@ def inst_of(html):
     return section(html, "Install")
 
 
+class ToolsScreenshotTests(unittest.TestCase):
+    def test_tools_curated_screenshot(self):
+        r = build("toolshot")
+        self.assertEqual(r.code, 0, r.log)
+        sec = section(read(r.public, "projects/tooly"), "Screenshot")
+        self.assertRegex(sec, r'<img[^>]+class="shot"')
+
+
 class ProjectPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

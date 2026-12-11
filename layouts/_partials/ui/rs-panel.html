@@ -1,54 +1,34 @@
-{{- /* partial "ui/rs-panel.html" projects -> RuneScape 3 panel (nothing when there are no runescape projects) */ -}}
+{{- /* partial "ui/rs-panel.html" projects -> RuneScape 3 panel (nothing when there are no runescape projects).
+     One markup path: switcher markup whenever at least one project has media (data-rs-switch only with 2+ projects),
+     rs-solo (text only) when none has. The first project with media is featured; JS swaps the active one. */ -}}
 {{- $rs := where . "group" "runescape" -}}
 {{- if $rs -}}
-{{- $feat := dict -}}
-{{- $shot := false -}}
 {{- $withMedia := 0 -}}
 {{- range $rs }}{{ if .media.kind }}{{ $withMedia = add $withMedia 1 }}{{ end }}{{ end -}}
-{{- if and (ge (len $rs) 2) (ge $withMedia 1) -}}
-{{- /* switcher: the first project with media is featured; JS swaps the active one */ -}}
+{{- $solo := eq $withMedia 0 -}}
+{{- $switch := and (ge (len $rs) 2) (not $solo) -}}
 {{- $active := index $rs 0 -}}
 {{- $found := false -}}
 {{- range $rs }}{{ if and (not $found) .media.kind }}{{ $active = . }}{{ $found = true }}{{ end }}{{ end -}}
-<section class="rs" data-rs-switch aria-label="RuneScape 3 plugins">
+<section class="rs{{ if $solo }} rs-solo{{ end }}"{{ if $switch }} data-rs-switch{{ end }} aria-label="RuneScape 3 plugins">
+{{- if not $solo }}
 <div class="rs-img">
-{{- range $rs }}{{ $m := .media }}{{ if $m.kind }}
-<figure class="rs-media{{ if eq .slug $active.slug }} is-on{{ end }}" id="rs-media-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}>
-{{- if eq $m.kind "image" }}{{ $i := $m.image.Fit "1200x1200 webp" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .name }} screenshot">
-{{- else }}<div class="rs-code">{{ $m.code | safeHTML }}</div>{{ end -}}
+{{- range $rs }}{{ $m := .media }}{{ $on := eq .slug $active.slug }}
+<figure class="rs-media{{ if not $m.kind }} rs-ph{{ end }}{{ if $on }} is-on{{ end }}" id="rs-media-{{ .slug }}"{{ if not $on }} hidden{{ end }}>
+{{- if eq $m.kind "image" }}{{ $i := $m.image.Fit "1200x1200 webp" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .name }} screenshot"{{ if $on }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+{{- else if eq $m.kind "code" }}<div class="rs-code">{{ $m.code | safeHTML }}</div>
+{{- else }}<span class="rs-ph-name">{{ .name }}</span>{{ partial "ui/slot.html" .released }}{{ end -}}
 </figure>
-{{- end }}{{ end }}
+{{- end }}
 </div>
+{{- end }}
 <div class="rs-body"><p class="rs-h"><b>RuneScape 3 plugins</b> · my main focus right now, installed from mod.io</p>
-{{- range $rs }}
+{{- range $rs }}{{ if or $switch (eq .slug $active.slug) }}
 <div class="feat" id="rs-feat-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}><span class="who">{{ partial "ui/audience.html" .audience }}</span><h3><a href="/projects/{{ .slug }}/">{{ .name }}</a></h3>{{ with .summary }}<p>{{ . }}</p>{{ end }}{{ if and .released .modio }}<a class="mod" href="{{ .modio }}">Get it on mod.io</a>{{ end }}</div>
-{{- end }}
+{{- end }}{{ end }}
 <div class="rs-rows">
-{{- range $rs }}
-<a class="rs-row" href="/projects/{{ .slug }}/" data-rs="{{ .slug }}"{{ if eq .slug $active.slug }} hidden{{ end }}>{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
-{{- end }}
-</div></div></section>
-{{- else -}}
-{{- range $rs -}}
-  {{- if and (not $feat) .screenshot -}}{{- $feat = . -}}{{- end -}}
-{{- end -}}
-{{- if $feat -}}
-  {{- $img := resources.Get $feat.screenshot -}}
-  {{- if not $img }}{{ errorf "project %s: screenshot %q not found in assets" $feat.repo $feat.screenshot }}{{ end -}}
-  {{- $shot = $img.Fit "1200x1200 webp" -}}
-{{- else -}}
-  {{- $feat = index $rs 0 -}}
-{{- end -}}
-<section class="rs{{ if not $shot }} rs-solo{{ end }}" aria-label="RuneScape 3 plugins">
-{{- with $shot }}
-<div class="rs-img"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $feat.name }} screenshot"></div>
-{{- end }}
-<div class="rs-body"><p class="rs-h"><b>RuneScape 3 plugins</b> · my main focus right now, installed from mod.io</p>
-<div class="feat"><span class="who">{{ partial "ui/audience.html" $feat.audience }}</span><h3><a href="/projects/{{ $feat.slug }}/">{{ $feat.name }}</a></h3>{{ with $feat.summary }}<p>{{ . }}</p>{{ end }}{{ if and $feat.released $feat.modio }}<a class="mod" href="{{ $feat.modio }}">Get it on mod.io</a>{{ end }}</div>
-<div class="rs-rows">
-{{- range $rs }}{{ if ne .slug $feat.slug }}
-<a class="rs-row" href="/projects/{{ .slug }}/">{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
+{{- range $rs }}{{ $on := eq .slug $active.slug }}{{ if or $switch (not $on) }}
+<a class="rs-row" href="/projects/{{ .slug }}/"{{ if $switch }} data-rs="{{ .slug }}"{{ if $on }} hidden{{ end }}{{ end }}>{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
 {{- end }}{{ end }}
 </div></div></section>
-{{- end -}}
 {{- end -}}

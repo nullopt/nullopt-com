@@ -1,0 +1,5 @@
+- repo: Badimg
+  group: runescape
+  order: 1
+  audience: players
+  summary: Badimg plugin

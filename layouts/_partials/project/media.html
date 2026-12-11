@@ -12,6 +12,7 @@
   {{- range sort $keyed "k" -}}
     {{- if and (eq $out.kind "") (findRE `(?i)\.(png|jpe?g|webp|gif)$` .name) -}}
       {{- $res := partial "github/fetch.html" (dict "url" .url "accept" "image/*" "repo" $.repo "required" true) -}}
+      {{- if ne $res.ResourceType "image" }}{{ errorf "github: %s: listing file %q is not an image" $.repo .name }}{{ end -}}
       {{- $out = dict "kind" "image" "image" $res -}}
     {{- end -}}
   {{- end -}}
