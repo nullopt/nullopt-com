@@ -11,6 +11,7 @@
   group: runescape
   audience: developers
   status: "Design stage"
+  install: '"requiredDependencies": { "plugwip": "plugwip" }'
   summary: "A plugin in progress"
 - repo: tooly
   group: tools

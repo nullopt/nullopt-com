@@ -4,15 +4,18 @@
 <aside class="shelf"><div class="lbl">Projects</div><div class="list">
 {{- range (slice (dict "g" "runescape" "label" "RuneScape 3") (dict "g" "tools" "label" "Other tools")) }}
 {{- $g := .g }}
+{{- $items := where $all "group" $g }}
+{{- if $items }}
 <div class="grp-l">{{ .label }}</div>
-{{- range where $all "group" $g }}
-<a class="proj{{ if eq .slug $cur }} on{{ end }}" href="/projects/{{ .slug }}/">
+{{- range $items }}
+<a class="proj{{ if eq .slug $cur }} on{{ end }}" href="/projects/{{ .slug }}/"{{ if eq .slug $cur }} aria-current="page"{{ end }}>
 {{- if eq $g "runescape" -}}
 <div class="row"><b>{{ .name }}</b><span class="v">{{ partial "ui/slot.html" .released }}</span></div><p>{{ partial "ui/audience.html" .audience }}</p><p>{{ .language | default "Lua" }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p>
 {{- else -}}
 <div class="row"><b>{{ .name }}</b>{{ with .version }}<span class="v">{{ . }}</span>{{ end }}</div><p>{{ .summary }}</p><p>{{ with .language }}{{ . }} · {{ end }}Updated {{ .updated.Format "Jan 2" }}</p>
 {{- end -}}
 </a>
+{{- end }}
 {{- end }}
 {{- end }}
 </div></aside>

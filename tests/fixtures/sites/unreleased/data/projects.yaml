@@ -1,0 +1,5 @@
+- repo: Plug-Idle
+  group: runescape
+  audience: players
+  status: "Design stage"
+  summary: "An idle plugin"

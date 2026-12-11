@@ -4,6 +4,16 @@ import unittest
 from tests.helpers import build, read
 
 
+def facts(html):
+    i = html.index('class="facts"')
+    return html[i:html.index("</div>", i)]
+
+
+def section(html, heading):
+    i = html.index(">%s<" % heading)
+    return html[i:html.index("</section>", i)]
+
+
 class ProjectPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -24,11 +34,24 @@ class ProjectPageTests(unittest.TestCase):
         self.assertIn('href="#usage"', html)
 
     def test_install_variants(self):
-        self.assertIn('class="mod"', read(self.r.public, "projects/plug-live"))
-        tooly = read(self.r.public, "projects/tooly")
+        live = read(self.r.public, "projects/plug-live")
+        inst = section(live, "Install")
+        self.assertIn("Subscribe on mod.io and it appears in the game's plugin list", inst)
+        self.assertIn('class="mod" href="https://mod.io/g/runescape/m/plug-live"', inst)
+        tooly = section(read(self.r.public, "projects/tooly"), "Install")
         self.assertRegex(tooly, r'class="inst"[\s\S]*?cargo install tooly')
-        wip = read(self.r.public, "projects/plug-wip")
-        self.assertIn("Not released yet. When there is something to install", wip)
+        self.assertRegex(tooly, r"<button type=\"button\" data-copy>")
+        wip = section(read(self.r.public, "projects/plug-wip"), "Install")
+        self.assertIn("Add it to your plugin", wip)
+        self.assertRegex(wip, r"<pre>[^<]*requiredDependencies")
+        self.assertNotIn("Not released yet", wip)
+
+    def test_docs_links(self):
+        docs = section(read(self.r.public, "projects/tooly"), "Docs")
+        for href in ['href="#readme"', 'href="https://tooly.example"',
+                     'href="https://github.com/nullopt/tooly/releases"',
+                     'href="https://github.com/nullopt/tooly/issues"']:
+            self.assertIn(href, docs)
 
     def test_quickstart_variants(self):
         live = read(self.r.public, "projects/plug-live")
@@ -42,18 +65,20 @@ class ProjectPageTests(unittest.TestCase):
         self.assertNotIn(">Quick start<", wip)
         self.assertNotIn('id="readme"', wip)
         self.assertIn("No updates yet", wip)
-        self.assertIn("Design stage", wip)
+        self.assertIn("Design stage", facts(wip))
 
     def test_screenshot_and_slot(self):
         live = read(self.r.public, "projects/plug-live")
         self.assertRegex(live, r'<img[^>]+class="shot"[^>]+alt="[^"]+')
-        self.assertIn('class="slot live"', live)
-        self.assertIn('class="slot"', read(self.r.public, "projects/plug-wip"))
+        self.assertIn('class="slot live"', facts(live))
+        self.assertIn('class="slot"', facts(read(self.r.public, "projects/plug-wip")))
 
     def test_facts_row(self):
         html = read(self.r.public, "projects/tooly")
-        self.assertIn("release/1.2", html)
-        self.assertIn('href="https://github.com/nullopt/tooly"', html)
+        f = facts(html)
+        self.assertIn('<span class="mono">release/1.2</span>', f)
+        self.assertIn("<span>MIT</span>", f)
+        self.assertIn('href="https://github.com/nullopt/tooly"', f)
         self.assertNotIn("<span></span>", html)
 
     def test_shelf(self):
@@ -83,3 +108,25 @@ class ProjectPageTests(unittest.TestCase):
     def test_single_readme_id(self):
         html = read(self.r.public, "projects/tooly")
         self.assertEqual(html.count('id="readme"'), 1)
+
+
+class UnreleasedTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = build("unreleased")
+
+    def test_idle_page(self):
+        self.assertEqual(self.r.code, 0, self.r.log)
+        html = read(self.r.public, "projects/plug-idle")
+        self.assertIn("Not released yet. When there is something to install, it shows up here and in the updates below.", html)
+        self.assertNotIn('id="readme"', html)
+        self.assertNotIn('href="#readme"', html)
+        self.assertIn("Design stage", facts(html))
+        self.assertNotRegex(facts(html), r"<span>(MIT|[A-Z][\w-]*-\d)")
+        self.assertNotIn("<span></span>", facts(html))
+
+    def test_empty_group_label_omitted(self):
+        html = read(self.r.public, "projects/plug-idle")
+        self.assertIn(">RuneScape 3<", html)
+        self.assertNotIn(">Other tools<", html)
+        self.assertIn('aria-current="page"', html)

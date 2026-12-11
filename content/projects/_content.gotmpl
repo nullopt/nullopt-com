@@ -12,7 +12,7 @@
     {{- $r := . }}
     {{- $summary := "" }}
     {{- range split (replace $r.body "\r\n" "\n") "\n\n" }}
-      {{- $b := trim . " \n\t" | replaceRE `(?m)^#{1,6}[^\n]*\n?` "" | replaceRE `(?mi)^\W*Full Changelog\W*:.*$` "" | strings.TrimSpace }}
+      {{- $b := trim . " \n\t" | replaceRE `(?m)^#{1,6}\s[^\n]*` "" | replaceRE `(?mi)^\W*Full Changelog\W*:.*$` "" | strings.TrimSpace }}
       {{- if and (not $summary) $b (not (hasPrefix $b "<")) (not (hasPrefix $b "```")) (not (findRE `^([-*_]\s*){3,}$` $b)) }}
         {{- if findRE `^([*+-]|\d+\.)\s` $b }}
           {{- $b = index (split $b "\n") 0 | replaceRE `^([*+-]|\d+\.)\s+` "" }}
