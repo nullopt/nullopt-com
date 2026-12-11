@@ -64,13 +64,13 @@
 <section id="readme" class="sec readme"><h3>README</h3>{{ partial "readme/rewrite.html" (dict "html" $p.readme "repo" $p.repo) | safeHTML }}</section>
 {{- end }}
 </main>{{ partial "ui/shelf.html" (dict "current" $p.slug) }}</div>
+{{- else if eq .Section "projects" }}
+<div class="body"><main class="main">
+<h1 class="ph">{{ .Title }}</h1>
+{{ partial "ui/shelf-groups.html" (dict "current" "") }}
+</main></div>
 {{- else }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
-<ul>
-{{- range partial "project/all.html" site }}
-  <li><a href="/projects/{{ .slug }}/">{{ .name }}</a></li>
-{{- end }}
-</ul>
 {{- end }}
 {{ end }}

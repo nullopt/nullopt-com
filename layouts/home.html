@@ -1,7 +1,15 @@
 {{ define "main" }}
-<ul>
-{{- range partial "project/all.html" . }}
-  <li>{{ .name }}</li>
+<section class="intro"><h1>{{ .Params.headline }}</h1><p>{{ .Params.subline }}</p></section>
+{{ partial "ui/rs-panel.html" (partial "project/all.html" site) }}
+{{- $entries := partial "feed/entries.html" (dict "project" "") }}
+<div class="body"><main class="main">
+{{- if $entries }}
+<div class="lbl">Latest<div class="tabs" hidden>
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="release" aria-pressed="false">Releases</button><button type="button" data-f="note" aria-pressed="false">Notes</button></div></div>
+{{- range $entries }}{{ partial "ui/feed-item.html" . }}{{ end }}
+{{- else }}
+<div class="lbl">Latest</div>
+<p class="empty">No releases or notes yet. New plugin releases show up here.</p>
 {{- end }}
-</ul>
+</main>{{ partial "ui/shelf.html" (dict "current" "") }}</div>
 {{ end }}

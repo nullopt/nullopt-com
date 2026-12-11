@@ -1,0 +1,27 @@
+{{- /* partial "ui/rs-panel.html" projects -> RuneScape 3 panel (nothing when there are no runescape projects) */ -}}
+{{- $rs := where . "group" "runescape" -}}
+{{- if $rs -}}
+{{- $feat := dict -}}
+{{- $shot := false -}}
+{{- range $rs -}}
+  {{- if and (not $feat) .screenshot -}}{{- $feat = . -}}{{- end -}}
+{{- end -}}
+{{- if $feat -}}
+  {{- $img := resources.Get $feat.screenshot -}}
+  {{- if not $img }}{{ errorf "project %s: screenshot %q not found in assets" $feat.repo $feat.screenshot }}{{ end -}}
+  {{- $shot = $img.Fit "1200x1200 webp" -}}
+{{- else -}}
+  {{- $feat = index $rs 0 -}}
+{{- end -}}
+<section class="rs{{ if not $shot }} rs-solo{{ end }}" aria-label="RuneScape 3 plugins">
+{{- with $shot }}
+<div class="rs-img"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $feat.name }} screenshot"></div>
+{{- end }}
+<div class="rs-body"><p class="rs-h"><b>RuneScape 3 plugins</b> · my main focus right now, installed from mod.io</p>
+<div class="feat"><span class="who">{{ partial "ui/audience.html" $feat.audience }}</span><h3><a href="/projects/{{ $feat.slug }}/">{{ $feat.name }}</a></h3>{{ with $feat.summary }}<p>{{ . }}</p>{{ end }}{{ if and $feat.released $feat.modio }}<a class="mod" href="{{ $feat.modio }}">Get it on mod.io</a>{{ end }}</div>
+<div class="rs-rows">
+{{- range $rs }}{{ if ne .slug $feat.slug }}
+<a class="rs-row" href="/projects/{{ .slug }}/">{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
+{{- end }}{{ end }}
+</div></div></section>
+{{- end -}}

@@ -11,6 +11,12 @@
 {{- end }}
 {{- else }}{{ errorf "assets/css/main.css is missing" }}
 {{- end }}
+{{ with resources.Get "js/feed.js" -}}
+{{ with . | resources.Minify | resources.Fingerprint "sha256" -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
+{{- else }}{{ errorf "assets/js/feed.js is missing" }}
+{{- end }}
 </head>
 <body>
 <header class="top"><a class="logo" href="{{ "/" | relURL }}" aria-label="nullopt home">ø</a><a class="name" href="{{ "/" | relURL }}">nullopt</a><nav class="nav"><a href="{{ "projects/" | relURL }}">Projects</a><a href="{{ "notes/" | relURL }}">Notes</a><a href="{{ "about/" | relURL }}">About</a><a href="https://github.com/nullopt">GitHub ↗</a><a href="{{ "index.xml" | relURL }}">RSS</a></nav></header>
