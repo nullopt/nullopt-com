@@ -42,6 +42,7 @@ code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font
 .rs-row:hover b,.feat:hover h3{color:var(--ink)}
 /* body */
 .body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"shelf main";gap:40px;padding:32px var(--edge) 48px}
+.body-solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"main"}
 .main{grid-area:main}.shelf{grid-area:shelf;align-self:start;position:sticky;top:16px}
 .lbl{font-size:13px;color:var(--ink3);margin:0 0 8px;display:flex;align-items:center;gap:12px;min-height:32px}
 .tabs{display:flex;gap:4px;margin-left:auto}
@@ -87,6 +88,7 @@ pre{margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;ba
   .top,.foot{padding-inline:20px}.intro{padding:32px 20px 8px}.intro h1{font-size:28px}
   .rs{margin:24px 20px 0;grid-template-columns:minmax(0,1fr)}.rs-img{min-height:220px}.rs-body{padding:20px}
   .body{grid-template-columns:minmax(0,1fr);grid-template-areas:"shelf" "main";padding:24px 20px 40px;gap:24px}
+  .body-page{grid-template-areas:"main" "shelf"}.body-solo{grid-template-areas:"main"}
   .shelf{position:static}
   .shelf .list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
   .grp-l{display:none}
@@ -96,3 +98,21 @@ pre{margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;ba
 .empty{font-size:15px;color:var(--ink3);padding:16px 0}
 @media (prefers-reduced-motion:reduce){a,.tabs button,.mod,.inst button{transition:none}}
 .prose{max-width:66ch}.prose p{margin:0 0 16px}.prose h2,.prose h3{font:500 17px var(--hf);margin:24px 0 8px}.prose a{color:var(--ink);text-decoration:underline}
+
+/* README rendered from GitHub */
+.readme{max-width:66ch}
+.readme p,.readme ul,.readme ol{margin:0 0 16px;color:var(--ink2)}
+.readme ul,.readme ol{padding-left:20px}.readme li{margin-bottom:4px}
+.readme h1,.readme h2,.readme h3,.readme h4,.readme h5,.readme h6{font:500 17px var(--hf);margin:24px 0 8px;color:var(--ink)}
+.readme .markdown-heading{display:block}
+.readme .anchor{display:none}
+.readme a{color:var(--ink);text-decoration:underline}
+.readme img{max-width:100%;height:auto}
+.readme table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 16px}
+.readme th,.readme td{border:1px solid var(--line);padding:8px;text-align:left;color:var(--ink2)}
+.readme th{font-weight:500;color:var(--ink)}
+.readme code{background:var(--well);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.readme pre{margin:0 0 16px}.readme pre code{background:none;border:0;padding:0}
+.readme hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.readme blockquote{margin:0 0 16px;padding-left:16px;border-left:1px solid var(--line2);color:var(--ink2)}
+.readme>h3{margin:0 0 12px}

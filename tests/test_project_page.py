@@ -14,6 +14,10 @@ def section(html, heading):
     return html[i:html.index("</section>", i)]
 
 
+def inst_of(html):
+    return section(html, "Install")
+
+
 class ProjectPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -32,6 +36,16 @@ class ProjectPageTests(unittest.TestCase):
         self.assertIn('src="https://raw.githubusercontent.com/nullopt/tooly/HEAD/docs/shot.png"', html)
         self.assertIn('href="https://github.com/nullopt/tooly/blob/HEAD/./CHANGELOG.md"', html)
         self.assertIn('href="#usage"', html)
+        self.assertIn('id="usage"', html)
+        self.assertNotIn("user-content-", html)
+
+    def test_readme_private_image_urls_made_stable(self):
+        html = read(self.r.public, "projects/tooly")
+        uuid = "0a1b2c3d-4e5f-6789-abcd-ef0123456789"
+        self.assertNotIn("private-user-images", html)
+        self.assertNotIn("jwt=", html)
+        self.assertIn('src="https://github.com/user-attachments/assets/%s"' % uuid, html)
+        self.assertIn('href="https://github.com/user-attachments/assets/%s"' % uuid, html)
 
     def test_install_variants(self):
         live = read(self.r.public, "projects/plug-live")
@@ -44,7 +58,9 @@ class ProjectPageTests(unittest.TestCase):
         wip = section(read(self.r.public, "projects/plug-wip"), "Install")
         self.assertIn("Add it to your plugin", wip)
         self.assertRegex(wip, r"<pre>[^<]*requiredDependencies")
-        self.assertNotIn("Not released yet", wip)
+        self.assertNotIn("Not released yet. When", wip)
+        self.assertIn('<p class="quiet" style="margin-bottom:12px">Not released yet. This is the form for a plugin in your dev_plugins folder</p>', wip)
+        self.assertNotIn("dev_plugins", inst_of(read(self.r.public, "projects/plug-live")))
 
     def test_docs_links(self):
         docs = section(read(self.r.public, "projects/tooly"), "Docs")
@@ -94,6 +110,8 @@ class ProjectPageTests(unittest.TestCase):
         self.assertIn('href="/projects/plug-live/"', html)
         self.assertIn("View on GitHub", html)
         self.assertIn("Feature one", html)
+        self.assertIn('<article class="prose">', html)
+        self.assertIn('<img src="https://github.com/user-attachments/assets/11111111-2222-3333-4444-555555555555"', html)
 
     def test_release_summary_plain(self):
         html = read(self.r.public, "projects/plug-live")
@@ -118,7 +136,7 @@ class UnreleasedTests(unittest.TestCase):
 
     def test_idle_page(self):
         self.assertEqual(self.r.code, 0, self.r.log)
-        html = read(self.r.public, "projects/plug-idle")
+        html = read(self.r.public, "projects/idle")
         self.assertIn("Not released yet. When there is something to install, it shows up here and in the updates below.", html)
         self.assertNotIn('id="readme"', html)
         self.assertNotIn('href="#readme"', html)
@@ -127,13 +145,13 @@ class UnreleasedTests(unittest.TestCase):
         self.assertNotIn("<span></span>", facts(html))
 
     def test_empty_group_label_omitted(self):
-        html = read(self.r.public, "projects/plug-idle")
+        html = read(self.r.public, "projects/idle")
         self.assertIn(">RuneScape 3<", html)
         self.assertNotIn(">Other tools<", html)
         self.assertIn('aria-current="page"', html)
 
     def test_release_without_url_omits_github_link(self):
-        html = read(self.r.public, "projects/plug-idle/releases/v0.1.0")
+        html = read(self.r.public, "projects/idle/releases/v0.1.0")
         self.assertNotIn("View on GitHub", html)
         self.assertNotIn('href=""', html)
-        self.assertIn('href="/projects/plug-idle/"', html)
+        self.assertIn('href="/projects/idle/"', html)

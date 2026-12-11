@@ -21,7 +21,7 @@
 {{- $license := "" -}}
 {{- with $meta.license }}{{ $license = .spdx_id | default "" }}{{ end -}}
 {{- return (dict
-  "slug" (lower $repo)
+  "slug" ($e.slug | default (lower $repo))
   "name" ($e.name | default $repo)
   "repo" $repo
   "group" $group

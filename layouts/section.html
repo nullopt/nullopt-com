@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- if eq .Section "notes" }}
-<div class="body"><main class="main">
+<div class="body body-page body-solo"><main class="main">
 <h1 class="ph">{{ .Title }}</h1>
 {{- range .RegularPages.ByDate.Reverse }}{{ partial "ui/feed-item.html" . }}{{ else }}
 <p class="empty">No notes yet</p>
@@ -8,7 +8,7 @@
 </main></div>
 {{- else if eq .Params.layout "project" }}
 {{- $p := partial "project/bySlug.html" .Params.project }}
-<div class="body"><main class="main">
+<div class="body body-page"><main class="main">
 <div class="crumb"><a href="/projects/">Projects</a> / {{ if eq $p.group "runescape" }}RuneScape 3 / {{ end }}{{ $p.name }}</div>
 <h1 class="ph">{{ $p.name }}</h1>
 {{- with $p.summary }}
@@ -65,12 +65,14 @@
 {{- end }}
 </main>{{ partial "ui/shelf.html" (dict "current" $p.slug) }}</div>
 {{- else if eq .Section "projects" }}
-<div class="body"><main class="main">
+<div class="body body-page body-solo"><main class="main">
 <h1 class="ph">{{ .Title }}</h1>
 {{ partial "ui/shelf-groups.html" (dict "current" "") }}
 </main></div>
 {{- else }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
+<div class="body body-page body-solo"><main class="main">
+<h1 class="ph">{{ .Title }}</h1>
+<article class="prose">{{ .Content }}</article>
+</main></div>
 {{- end }}
 {{ end }}

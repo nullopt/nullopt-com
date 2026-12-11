@@ -1,7 +1,10 @@
-{{- /* partial "readme/rewrite.html" (dict "html" string "repo" string) -> HTML with relative src/href made absolute */ -}}
+{{- /* partial "readme/rewrite.html" (dict "html" string "repo" string) -> HTML with relative src/href made absolute, expiring image URLs made stable, user-content- ids stripped */ -}}
 {{- $repo := .repo -}}
 {{- /* GitHub's wrapper carries id="readme"; the page's own section owns that id. */ -}}
 {{- return (.html
   | replaceRE `\sid="readme"` ""
+  | replaceRE `https://private-user-images\.githubusercontent\.com/\d+/\d+-([0-9a-f-]{36})\.\w+\?jwt=[^"]*` "https://github.com/user-attachments/assets/$1"
+  | replaceRE `id="user-content-` `id="`
+  | replaceRE `href="#user-content-` `href="#`
   | replaceRE `src="([^"#:][^":]*)"` (printf `src="https://raw.githubusercontent.com/nullopt/%s/HEAD/$1"` $repo)
   | replaceRE `href="([^"#:][^":]*)"` (printf `href="https://github.com/nullopt/%s/blob/HEAD/$1"` $repo)) -}}

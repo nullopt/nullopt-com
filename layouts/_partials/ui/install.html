@@ -3,6 +3,7 @@
 <p class="txt" style="margin-bottom:12px">Subscribe on mod.io and it appears in the game's plugin list</p>
 <a class="mod" href="{{ .modio }}">Get it on mod.io</a>
 {{- else if and .install (eq .audience "developers") -}}
+<p class="quiet" style="margin-bottom:12px">Not released yet. This is the form for a plugin in your dev_plugins folder</p>
 <p class="txt" style="margin-bottom:12px">Add it to your plugin's <code>plugin.json</code></p>
 <pre>{{ .install }}</pre>
 {{- else if .install -}}

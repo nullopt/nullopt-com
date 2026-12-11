@@ -1,11 +1,11 @@
 {{ define "main" }}
 {{- if eq .Params.entry "release" }}
 {{- $p := partial "project/bySlug.html" .Params.project }}
-<div class="body"><main class="main">
+<div class="body body-page"><main class="main">
 <div class="crumb"><a href="/projects/">Projects</a> / <a href="/projects/{{ $p.slug }}/">{{ $p.name }}</a> / {{ .Params.tag }}</div>
 <h1 class="ph">{{ $p.name }} {{ .Params.tag }}</h1>
 <div class="meta"><span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span></div>
-<div class="txt">{{ .Content }}</div>
+<article class="prose">{{ .Content }}</article>
 <div class="links"><a href="/projects/{{ $p.slug }}/">{{ $p.name }} →</a>{{ with .Params.url }}<a href="{{ . }}">View on GitHub ↗</a>{{ end }}</div>
 </main>{{ partial "ui/shelf.html" (dict "current" $p.slug) }}</div>
 {{- else if eq .Params.entry "note" }}
@@ -16,7 +16,7 @@
 {{- if not $found }}{{ errorf "note %q links to unknown project %q" .File.ContentBaseName $slug }}{{ end }}
 {{- $p = index $found 0 }}
 {{- end }}
-<div class="body"><main class="main">
+<div class="body body-page body-solo"><main class="main">
 <div class="crumb"><a href="/notes/">Notes</a> / {{ .Title }}</div>
 <h1 class="ph">{{ .Title }}</h1>
 <div class="meta"><span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span><span>{{ partial "note/readtime.html" . }} min read</span></div>
@@ -26,7 +26,9 @@
 <article class="prose">{{ .Content }}</article>
 </main></div>
 {{- else }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
+<div class="body body-page body-solo"><main class="main">
+<h1 class="ph">{{ .Title }}</h1>
+<article class="prose">{{ .Content }}</article>
+</main></div>
 {{- end }}
 {{ end }}

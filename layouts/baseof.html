@@ -3,7 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ site.Title }}</title>
+{{- $title := site.Title }}
+{{- $desc := "RuneScape 3 plugins and other tools by nullopt" }}
+{{- $img := "" }}
+{{- if eq .Kind "404" }}{{ $title = printf "Page not found · %s" site.Title }}
+{{- else if .IsHome }}{{ with .Params.subline }}{{ $desc = . }}{{ end }}
+{{- else }}
+{{- $title = printf "%s · %s" .Title site.Title }}
+{{- if eq .Params.layout "project" }}
+{{- $p := partial "project/bySlug.html" .Params.project }}
+{{- with $p.summary }}{{ $desc = . }}{{ end }}
+{{- with $p.screenshot }}{{ with resources.Get . }}{{ $img = (.Fill "1200x630 webp").Permalink }}{{ end }}{{ end }}
+{{- else if eq .Params.entry "release" }}{{ with .Params.summary }}{{ $desc = . }}{{ end }}
+{{- else if eq .Params.entry "note" }}{{ with partial "note/summary.html" . }}{{ $desc = . }}{{ end }}
+{{- end }}
+{{- end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $img }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if $img }}summary_large_image{{ else }}summary{{ end }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="nullopt" href="/index.xml">
 <link rel="preload" href="{{ "fonts/inter-latin-wght.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "css/main.css" -}}
 {{ with . | resources.Minify | resources.Fingerprint "sha256" -}}

@@ -1,10 +1,14 @@
 baseURL = "https://nullopt.com/"
 title = "nullopt"
-languageCode = "en"
+locale = "en"
+disableKinds = ["taxonomy", "term"]
 
 [params]
 githubAPI = "https://api.github.com"
 owner = "nullopt"
+
+[markup.goldmark.renderer]
+unsafe = true
 
 [caches.getresource]
 maxAge = "10m"
