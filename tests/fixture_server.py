@@ -8,9 +8,9 @@ API_ROOT = Path(__file__).parent / "fixtures" / "api"
 
 # URL suffix -> (file name, content type)
 ENDPOINTS = {
-    "": ("repo.json", "application/json"),
-    "readme": ("readme.html", "text/html"),
-    "releases": ("releases.json", "application/json"),
+    "": ("repo.json", "application/json; charset=utf-8"),
+    "readme": ("readme.html", "application/vnd.github.html+json; charset=utf-8"),
+    "releases": ("releases.json", "application/json; charset=utf-8"),
 }
 
 

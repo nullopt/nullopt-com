@@ -12,6 +12,10 @@ class GitHubData(unittest.TestCase):
             r = build(scenario)
             self.assertNotEqual(r.code, 0, scenario)
             self.assertIn(msg, r.log)
+            self.assertNotIn("Unmarshal", r.log, scenario)
+            self.assertNotIn("nil", r.log, scenario)
+        r = build("err404")
+        self.assertEqual(r.log.count("github: Ghost:"), 1, r.log)
 
     def test_missing_readme_and_releases_ok(self):
         r = build("basic")

@@ -1,0 +1,3 @@
+# Test-only overlay: lets the fixture server (loopback) be fetched.
+[security.http]
+urls = ['^https://api\.github\.com/', '^http://127\.0\.0\.1:[0-9]+/']

@@ -44,7 +44,8 @@ def build(scenario, env=None):
 
     public = tmp / "public"
     proc = subprocess.run(
-        ["hugo", "--source", str(tmp), "--destination", str(public),
+        ["hugo", "--source", str(tmp),
+         "--config", f"hugo.toml,{ROOT / 'tests' / 'hugo.test.toml'}", "--destination", str(public),
          "--ignoreCache", "--cacheDir", str(tmp / "cache")],
         env=run_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, encoding="utf-8", errors="replace",
