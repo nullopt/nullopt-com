@@ -1,0 +1,2 @@
+{{- /* partial "note/readtime.html" page -> reading time in minutes, minimum 1 */ -}}
+{{- return int (math.Max 1 .ReadingTime) -}}

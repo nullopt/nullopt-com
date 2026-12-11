@@ -16,9 +16,9 @@
 {{- end }}
 <div class="links"><a href="{{ $pg.RelPermalink }}">Release notes</a>{{ if $p.readme }}<a href="/projects/{{ $slug }}/#readme">Docs</a>{{ end }}<a href="/projects/{{ $slug }}/">{{ $slug }} →</a></div>
 {{- else }}
-<div class="meta"><span><time datetime="{{ $pg.Date.Format "2006-01-02" }}">{{ $pg.Date.Format "Jan 2" }}</time></span><span>Note</span><span>{{ $pg.ReadingTime }} min read</span></div>
+<div class="meta"><span><time datetime="{{ $pg.Date.Format "2006-01-02" }}">{{ $pg.Date.Format "Jan 2" }}</time></span><span>Note</span><span>{{ partial "note/readtime.html" $pg }} min read</span></div>
 <div class="ttl">{{ $pg.Title }}</div>
-{{- with ($pg.Params.summary | default $pg.Summary) }}
+{{- with partial "note/summary.html" $pg }}
 <p class="txt">{{ . }}</p>
 {{- end }}
 <div class="links"><a href="{{ $pg.RelPermalink }}">Read the post</a>{{ if $slug }}<a href="/projects/{{ $slug }}/">{{ $slug }} →</a>{{ end }}</div>

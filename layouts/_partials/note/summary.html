@@ -1,0 +1,2 @@
+{{- /* partial "note/summary.html" page -> plain-text summary: params.summary or the plainified .Summary */ -}}
+{{- return (.Params.summary | default (.Summary | plainify)) -}}

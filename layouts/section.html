@@ -1,5 +1,12 @@
 {{ define "main" }}
-{{- if eq .Params.layout "project" }}
+{{- if eq .Section "notes" }}
+<div class="body"><main class="main">
+<h1 class="ph">{{ .Title }}</h1>
+{{- range .RegularPages.ByDate.Reverse }}{{ partial "ui/feed-item.html" . }}{{ else }}
+<p class="empty">No notes yet</p>
+{{- end }}
+</main></div>
+{{- else if eq .Params.layout "project" }}
 {{- $p := partial "project/bySlug.html" .Params.project }}
 <div class="body"><main class="main">
 <div class="crumb"><a href="/projects/">Projects</a> / {{ if eq $p.group "runescape" }}RuneScape 3 / {{ end }}{{ $p.name }}</div>
@@ -44,7 +51,15 @@
 <p class="quiet">No updates yet</p>
 {{- end }}
 </section>
-{{- /* Task 6 adds the story section here. */ -}}
+{{- $story := where (where (partial "feed/entries.html" (dict "project" $p.slug)) "Params.entry" "note") "Params.story" true }}
+{{- if $story }}
+<section class="sec"><h3>Why I built it</h3>
+{{- range $story }}
+<div class="item"><div class="ttl"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+{{- with partial "note/summary.html" . }}<p class="txt">{{ . }}</p>{{ end }}</div>
+{{- end }}
+</section>
+{{- end }}
 {{- if $p.readme }}
 <section id="readme" class="sec readme"><h3>README</h3>{{ partial "readme/rewrite.html" (dict "html" $p.readme "repo" $p.repo) | safeHTML }}</section>
 {{- end }}
