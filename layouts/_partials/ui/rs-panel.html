@@ -3,6 +3,32 @@
 {{- if $rs -}}
 {{- $feat := dict -}}
 {{- $shot := false -}}
+{{- $withMedia := 0 -}}
+{{- range $rs }}{{ if .media.kind }}{{ $withMedia = add $withMedia 1 }}{{ end }}{{ end -}}
+{{- if and (ge (len $rs) 2) (ge $withMedia 1) -}}
+{{- /* switcher: the first project with media is featured; JS swaps the active one */ -}}
+{{- $active := index $rs 0 -}}
+{{- $found := false -}}
+{{- range $rs }}{{ if and (not $found) .media.kind }}{{ $active = . }}{{ $found = true }}{{ end }}{{ end -}}
+<section class="rs" data-rs-switch aria-label="RuneScape 3 plugins">
+<div class="rs-img">
+{{- range $rs }}{{ $m := .media }}{{ if $m.kind }}
+<figure class="rs-media{{ if eq .slug $active.slug }} is-on{{ end }}" id="rs-media-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}>
+{{- if eq $m.kind "image" }}{{ $i := $m.image.Fit "1200x1200 webp" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .name }} screenshot"{{ if ne .slug $active.slug }} loading="lazy"{{ end }}>
+{{- else }}{{ $m.code | replaceRE `^<pre\b` `<pre class="rs-code"` | safeHTML }}{{ end -}}
+</figure>
+{{- end }}{{ end }}
+</div>
+<div class="rs-body"><p class="rs-h"><b>RuneScape 3 plugins</b> · my main focus right now, installed from mod.io</p>
+{{- range $rs }}
+<div class="feat" id="rs-feat-{{ .slug }}"{{ if ne .slug $active.slug }} hidden{{ end }}><span class="who">{{ partial "ui/audience.html" .audience }}</span><h3><a href="/projects/{{ .slug }}/">{{ .name }}</a></h3>{{ with .summary }}<p>{{ . }}</p>{{ end }}{{ if and .released .modio }}<a class="mod" href="{{ .modio }}">Get it on mod.io</a>{{ end }}</div>
+{{- end }}
+<div class="rs-rows">
+{{- range $rs }}
+<a class="rs-row" href="/projects/{{ .slug }}/" data-rs="{{ .slug }}"{{ if eq .slug $active.slug }} hidden{{ end }}>{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
+{{- end }}
+</div></div></section>
+{{- else -}}
 {{- range $rs -}}
   {{- if and (not $feat) .screenshot -}}{{- $feat = . -}}{{- end -}}
 {{- end -}}
@@ -24,4 +50,5 @@
 <a class="rs-row" href="/projects/{{ .slug }}/">{{ partial "ui/slot.html" .released }}<b>{{ .name }}</b>{{ with .summary }}<p>{{ . }}</p>{{ end }}<p class="who">{{ partial "ui/audience.html" .audience }} · {{ if .released }}On mod.io{{ else }}{{ .status }}{{ end }}</p></a>
 {{- end }}{{ end }}
 </div></div></section>
+{{- end -}}
 {{- end -}}

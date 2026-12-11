@@ -11,6 +11,38 @@
       items.forEach((it) => { it.hidden = f !== 'all' && it.dataset.entry !== f; });
     });
   }
+  const rs = document.querySelector('section.rs[data-rs-switch]');
+  if (rs) {
+    const rows = rs.querySelectorAll('a.rs-row[data-rs]');
+    rows.forEach((r) => {
+      r.setAttribute('role', 'button');
+      r.setAttribute('aria-controls', 'rs-feat-' + r.dataset.rs);
+      r.setAttribute('aria-expanded', 'false');
+    });
+    const show = (slug) => {
+      rs.querySelectorAll('.rs-media').forEach((f) => {
+        const on = f.id === 'rs-media-' + slug;
+        if (!on) { f.classList.remove('is-on'); f.hidden = true; return; }
+        f.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('is-on')));
+      });
+      rs.querySelectorAll('.feat').forEach((f) => { f.hidden = f.id !== 'rs-feat-' + slug; });
+      rows.forEach((r) => { r.hidden = r.dataset.rs === slug; });
+      const link = rs.querySelector('#rs-feat-' + slug + ' h3 a');
+      if (link) link.focus();
+    };
+    const act = (e) => {
+      const row = e.target.closest('a.rs-row[data-rs]');
+      if (!row || !rs.contains(row)) return false;
+      e.preventDefault();
+      show(row.dataset.rs);
+      return true;
+    };
+    rs.addEventListener('click', act);
+    rs.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') act(e);
+    });
+  }
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;

@@ -1,29 +1,36 @@
 - repo: Shot
   group: runescape
+  order: 1
   audience: players
   screenshot: screenshots/shot.png
   summary: Shot plugin
 - repo: Lister
   group: runescape
+  order: 2
   audience: players
   summary: Lister plugin
 - repo: Coder
   group: runescape
+  order: 3
   audience: players
   summary: Coder plugin
 - repo: Bare
   group: runescape
+  order: 4
   audience: players
   summary: Bare plugin
 - repo: Gif
   group: runescape
+  order: 5
   audience: players
   summary: Gif plugin
 - repo: Jpeg
   group: runescape
+  order: 6
   audience: players
   summary: Jpeg plugin
 - repo: Cpp
   group: runescape
+  order: 7
   audience: players
   summary: Cpp plugin
